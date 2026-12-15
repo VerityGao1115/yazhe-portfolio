@@ -5,11 +5,15 @@
  shelf.innerHTML='<div class="vhs-viewport"><div class="vhs-stage"></div></div><div class="vhs-caption" aria-live="polite" aria-atomic="true"><div class="vhs-title-mask"><h3 class="vhs-title"></h3></div><p class="vhs-meta"></p></div><div class="vhs-navigation"><button type="button" class="vhs-prev" aria-label="Previous film">←</button><button type="button" class="vhs-open">Explore film <span aria-hidden="true">↗</span></button><button type="button" class="vhs-next" aria-label="Next film">→</button></div><p class="vhs-instruction">DRAG TO BROWSE · SELECT A SPINE · OPEN THE COVER</p>';
  const viewport=shelf.querySelector('.vhs-viewport'),stage=shelf.querySelector('.vhs-stage'),caption=shelf.querySelector('.vhs-title'),meta=shelf.querySelector('.vhs-meta');
  const prev=shelf.querySelector('.vhs-prev'),next=shelf.querySelector('.vhs-next'),open=shelf.querySelector('.vhs-open');
+ let selectedGroup='all';
  let films=all,tapes=[],s=0,target=0,H=360,ws=60,d=200,gap=10,active=-1,hover=null,frame=0,last=0,visible=false,paused=false,drag=null,suppress=false,tiltX=0,tiltY=0,mouseX=0,mouseY=0;
  const bookPalette={latch:['#4c3023','#a78562'],migration:['#30343d','#8b929d'],pause:['#254449','#78999b'],'history-titles':['#502d29','#b08a65'],cheng:['#2a4033','#87a080'],'the-hat':['#342d43','#95839f'],'officer-frank':['#3b382d','#a49b7e']};
  const modulo=(v,n)=>((v%n)+n)%n,smooth=x=>x*x*(3-2*x),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function fill(){
-  stage.replaceChildren();tapes=[];const n=films.length,copies=n===1?1:Math.max(5,Math.ceil(24/n));s=target=n===1?0:n*Math.floor(copies/2);active=-1;
+  stage.replaceChildren();tapes=[];hover=null;drag=null;cancelAnimationFrame(frame);frame=0;
+  const empty=films.length===0;shelf.classList.toggle('vhs-empty',empty);open.hidden=empty;open.disabled=empty;
+  if(empty){s=target=0;active=-1;prev.disabled=next.disabled=true;caption.textContent=window.L('Works coming soon','作品待更新');meta.textContent=GROUPS.find(group=>group.id===selectedGroup)?.en||'';return;}
+  const n=films.length,copies=n===1?1:Math.max(5,Math.ceil(24/n));s=target=n===1?0:n*Math.floor(copies/2);active=-1;
   for(let v=0;v<n*copies;v++){
    const p=films[v%n],button=document.createElement('button');button.type='button';button.className='vhs-tape';button.tabIndex=-1;button.dataset.id=p.id;
    const tones=bookPalette[p.id]||bookPalette.latch;button.style.setProperty('--book-base',tones[0]);button.style.setProperty('--book-trim',tones[1]);
@@ -29,6 +33,7 @@
   stage.style.setProperty('--tape-h',`${H}px`);stage.style.setProperty('--spine-w',`${ws}px`);stage.style.setProperty('--cover-w',`${d}px`);viewport.style.height=`${H+95}px`;draw(0);
  }
  function updateCaption(direction){
+  if(!films.length)return;
   const idx=modulo(Math.round(s),films.length);if(idx===active)return;active=idx;const p=films[idx];
   caption.textContent=p.titleEn;meta.textContent=[p.typeEn,p.year].filter(Boolean).join(' / ');open.setAttribute('aria-label',`Explore ${p.titleEn}`);
   if(!reduce.matches){caption.getAnimations().forEach(a=>a.cancel());caption.animate([{transform:`translateY(${direction<0?'-':'+'}110%)`},{transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.2,.8,.2,1)'});}
@@ -49,14 +54,14 @@
   }
   updateCaption(Math.sign(target-s));
  }
- function tick(now){frame=0;if(!visible||paused||document.hidden)return;const dt=Math.min((now-(last||now))/1000,.05);last=now;
+ function tick(now){frame=0;if(!visible||paused||document.hidden||!films.length)return;const dt=Math.min((now-(last||now))/1000,.05);last=now;
   if(reduce.matches)s=target;else s+=(target-s)*(1-Math.exp(-(drag?18:5.2)*dt));if(Math.abs(s-target)<.0001)s=target;
   const n=films.length;if(Math.abs(s)>n*8){const shift=Math.trunc(s/n)*n;s-=shift;target-=shift;}
   draw(dt);
   const unsettled=Math.abs(s-target)>.0001||Math.abs(tiltX+mouseY*5)>.01||Math.abs(tiltY-mouseX*7)>.01||tapes.some(t=>Math.abs(t.lift-(hover===t.v&&Math.abs(relative(t.v))>.5?1:0))>.001);
   if(unsettled||drag)frame=requestAnimationFrame(tick);
  }
- function start(){if(visible&&!paused&&!document.hidden&&!frame){last=0;frame=requestAnimationFrame(tick);}}
+ function start(){if(films.length&&visible&&!paused&&!document.hidden&&!frame){last=0;frame=requestAnimationFrame(tick);}}
  function showFilm(){
   if(Math.abs(s-target)>.25)return;const tape=tapes.find(t=>Math.abs(relative(t.v))<.5);if(!tape)return;
   target=Math.round(s);window.openPortfolioProject(films[modulo(Math.round(s),films.length)].id,tape.button.querySelector('.vhs-cover'));
@@ -73,7 +78,7 @@
  viewport.addEventListener('pointerup',release);viewport.addEventListener('pointercancel',release);viewport.addEventListener('pointerleave',()=>{mouseX=mouseY=0;if(drag&&!drag.moved)drag=null;start();});
  // Horizontal trackpad movement browses the shelf; ordinary vertical wheel input keeps the page scrolling.
  let snap=0;viewport.addEventListener('wheel',e=>{if(films.length<2||Math.abs(e.deltaX)<=Math.abs(e.deltaY)&&!e.shiftKey)return;e.preventDefault();target+=(e.deltaX||e.deltaY)/(ws+gap)*.5;clearTimeout(snap);snap=setTimeout(()=>{target=Math.round(target);start();},160);start();},{passive:false});
- window.addEventListener('portfolio-filter',e=>{films=e.detail.group==='all'?all:all.filter(p=>p.group===e.detail.group);if(!films.length)films=all;fill();});
+ window.addEventListener('portfolio-filter',e=>{selectedGroup=e.detail.group;films=selectedGroup==='all'?all:all.filter(p=>p.group===selectedGroup);fill();});
  new ResizeObserver(layout).observe(shelf);
  new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??false;if(!visible){cancelAnimationFrame(frame);frame=0;}else start();},{rootMargin:'120px'}).observe(shelf);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else start();});

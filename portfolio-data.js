@@ -1,41 +1,65 @@
 const GROUPS = [
   {
-    "id": "2d",
-    "num": "01",
-    "zh": "2D作品",
-    "en": "2D Works",
-    "zhDesc": "片头与二维动态设计。",
-    "enDesc": "Titles and two-dimensional motion design."
-  },
-  {
     "id": "3d",
+    "num": "01",
+    "zh": "3D视频",
+    "en": "3D Videos",
+    "zhDesc": "三维动画与空间影像。",
+    "enDesc": "3D animation and spatial moving images."
+  },
+  {
+    "id": "2d",
     "num": "02",
-    "zh": "3D动画",
-    "en": "3D Animation",
-    "zhDesc": "三维动画与空间叙事。",
-    "enDesc": "Three-dimensional animation and spatial storytelling."
+    "zh": "2D视频",
+    "en": "2D Videos",
+    "zhDesc": "二维动画、片头与动态设计。",
+    "enDesc": "2D animation, titles and motion design."
   },
   {
-    "id": "aigc",
+    "id": "aigc-long",
     "num": "03",
-    "zh": "AIGC影像",
-    "en": "AIGC Film",
-    "zhDesc": "生成式影像与AI辅助创作。",
-    "enDesc": "Generative films and AI-assisted moving images."
+    "zh": "AIGC长篇",
+    "en": "AIGC Long-form",
+    "zhDesc": "较长篇幅的AI影像叙事。",
+    "enDesc": "Long-form AI-generated storytelling."
   },
   {
-    "id": "film",
+    "id": "aigc-short",
     "num": "04",
-    "zh": "叙事电影",
-    "en": "Narrative Film",
-    "zhDesc": "以叙事为核心的电影与交互故事。",
-    "enDesc": "Narrative cinema and interactive storytelling."
+    "zh": "AIGC短片",
+    "en": "AIGC Shorts",
+    "zhDesc": "AI辅助实验影像与短片。",
+    "enDesc": "AI-assisted experimental films and shorts."
+  },
+  {
+    "id": "music-mv",
+    "num": "05",
+    "zh": "音乐MV",
+    "en": "Music Videos",
+    "zhDesc": "音乐影像与MV创作。",
+    "enDesc": "Music videos and visual storytelling."
+  },
+  {
+    "id": "photography",
+    "num": "06",
+    "zh": "摄影作品",
+    "en": "Photography",
+    "zhDesc": "摄影与静态影像。",
+    "enDesc": "Photography and still images."
+  },
+  {
+    "id": "graphic-design",
+    "num": "07",
+    "zh": "平面设计",
+    "en": "Graphic Design",
+    "zhDesc": "视觉传达与平面设计。",
+    "enDesc": "Visual communication and graphic design."
   }
 ];
 const PROJECTS = [
   {
     "id": "latch",
-    "group": "film",
+    "group": "aigc-long",
     "image": "assets/latch-cover.jpg",
     "typeZh": "INTERACTIVE FILM",
     "typeEn": "INTERACTIVE FILM",
@@ -58,7 +82,7 @@ const PROJECTS = [
   },
   {
     "id": "migration",
-    "group": "aigc",
+    "group": "aigc-short",
     "image": "assets/migration-cover.jpg",
     "typeZh": "EXPERIMENTAL FILM",
     "typeEn": "EXPERIMENTAL FILM",
@@ -80,7 +104,7 @@ const PROJECTS = [
   },
   {
     "id": "pause",
-    "group": "aigc",
+    "group": "aigc-short",
     "image": "assets/pause-cover.jpg",
     "typeZh": "ANIMATED SHORT",
     "typeEn": "ANIMATED SHORT",
@@ -133,7 +157,7 @@ const PROJECTS = [
   },
   {
     "id": "the-hat",
-    "group": "aigc",
+    "group": "aigc-short",
     "titleEn": "THE HAT",
     "typeEn": "AIGC SHORT FILM",
     "descEn": "An AIGC short film.",
@@ -152,7 +176,7 @@ const PROJECTS = [
   },
   {
     "id": "officer-frank",
-    "group": "film",
+    "group": "aigc-long",
     "titleEn": "Officer Frank Is Always Here",
     "typeEn": "NARRATIVE FILM",
     "descEn": "John and Frank investigate a disturbing discovery on a rain-soaked street.",

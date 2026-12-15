@@ -41,7 +41,7 @@ try{
  const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=256;const glowBrush=glowCanvas.getContext('2d'),glow=glowBrush.createRadialGradient(128,128,0,128,128,128);
  for(let step=0;step<=32;step++){const radius=step/32,alpha=.62*(Math.exp(-4*radius*radius)-Math.exp(-4))/(1-Math.exp(-4));glow.addColorStop(radius,`rgba(255,250,242,${alpha})`);}
  glowBrush.fillStyle=glow;glowBrush.fillRect(0,0,256,256);glowTexture=new T.CanvasTexture(glowCanvas);glowMaterial=new T.SpriteMaterial({map:glowTexture,transparent:true,opacity:.85,blending:T.AdditiveBlending,depthTest:true,depthWrite:false});
- const engravingNames={'2d':'Octopus','3d':'Dolphin',aigc:'Seahorse',film:'Sea_turtle'};
+ const engravingNames={'3d':'Dolphin','2d':'Octopus','aigc-long':'Sea_turtle','aigc-short':'Seahorse','music-mv':'Manta_ray',photography:'Jellyfish','graphic-design':'Octopus'};
  engravingGeometry=new T.PlaneGeometry(1.45,1.45,96,96);const engravingLoader=new T.TextureLoader();
  coins.forEach(c=>{
   const alloy=ALLOYS[c.index%ALLOYS.length],currencyBody=bodyMaterial.clone(),currencyEdge=rimMaterial.clone();currencyBody.color.setHex(alloy.color);currencyBody.roughness=alloy.roughness;currencyEdge.color.setHex(alloy.edge);mintMaterials.push(currencyBody,currencyEdge);
@@ -70,11 +70,11 @@ layout();
 const point=new T.Vector3();
 function layout(){width=Math.max(1,host.clientWidth);height=Math.max(1,host.clientHeight);halfHeight=2.8;halfWidth=halfHeight*width/height;if(!renderer)return;renderer.setSize(width,height,false);camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfHeight;camera.bottom=-halfHeight;camera.updateProjectionMatrix();draw(0);}
 function draw(dt){
- if(!renderer||disposed)return;const mobile=width<680,size=mobile?.72:.95,span=halfHeight*2+size*3.6;
+ if(!renderer||disposed)return;const mobile=width<680,rows=Math.ceil(categories.length/2),size=reduce.matches?Math.min(mobile?.72:.95,halfHeight/rows*.72):(mobile?.72:.95);
  coins.forEach((c,i)=>{
   const phase=((flow/48+i/categories.length)%1+1)%1;
   const targetX=reduce.matches?(i%2-.5)*halfWidth*.95:(halfWidth+size*1.8)*(1-2*phase);
-  const targetY=reduce.matches?(i<2?1.15:-1.15):(halfHeight+size*1.8)*(2*phase-1);
+  const targetY=reduce.matches?(halfHeight-(Math.floor(i/2)+.5)*halfHeight*2/rows):(halfHeight+size*1.8)*(2*phase-1);
   if(performance.now()<manualUntil||!focused&&!c.hover||reduce.matches){c.x=targetX;c.y=targetY;}
   else if(Math.abs(c.y)>halfHeight-size)c.y=Math.max(-halfHeight+size*1.8,Math.min(halfHeight-size*1.8,c.y));
   c.flip+=(Number(c.hover)-c.flip)*Math.min(1,dt*5);
