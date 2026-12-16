@@ -112,3 +112,26 @@ video.addEventListener('error', () => {
     videoStatus.textContent = window.L('This video could not be loaded. Try playing it again.','视频暂时无法加载，请重试。');
   }
 });
+
+// A link in the portfolio opens this site's existing film player.
+(() => {
+  const url = new URL(location.href);
+  const id = url.searchParams.get('film');
+  const project = PROJECTS.find(item => item.id === id && item.videoUrl);
+  if (!project) return;
+  const pageTitle = document.title;
+  function openLinkedFilm() {
+    window.openPortfolioProject(project.id, document.querySelector('.vhs-open'));
+    playProjectVideo(project, false);
+    document.title = project.titleEn + ' | Yazhe Gao';
+    video.focus({preventScroll: true});
+    window.addEventListener('portfolio-video-close', () => {
+      url.searchParams.delete('film');
+      document.title = pageTitle;
+      if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
+    }, {once: true});
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', openLinkedFilm, {once:true});
+  } else openLinkedFilm();
+})();

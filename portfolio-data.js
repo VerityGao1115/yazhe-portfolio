@@ -190,5 +190,94 @@ const PROJECTS = [
     "videoUrl": "assets/videos/officer-frank.mp4",
     "hlsUrl": "assets/videos/officer-frank/index.m3u8",
     "tags": []
+  },
+  {
+    "id": "sun",
+    "group": "aigc-short",
+    "titleEn": "She Comes to Reclaim the Sun",
+    "titleZh": "她来取回太阳",
+    "typeEn": "AIGC SHORT FILM",
+    "typeZh": "AIGC短片",
+    "descEn": "Every hundred years, she returns to reclaim her sun. A woman concealed beneath a vast black cloak rides across a crimson wasteland towards a gentleman whose head is a polished red sphere. Drawing on the imagery of witch persecution, the film brings ritual, collective violence and female divinity into a surreal encounter. The return of the sun becomes a quiet reversal of power.",
+    "descZh": "每隔一百年，她便会回来，取回属于她的太阳。一位被厚重黑布覆盖的女人骑着黑马穿过暗红荒原，前往一位以红色球体为头颅的绅士所在的酒店。作品以猎巫的历史意象为起点，将仪式、集体暴力与女性神性置于同一个超现实空间中，让太阳的归还成为一次安静的权力反转。",
+    "meta": "58 SECONDS · SURREALISM · RITUAL & POWER",
+    "image": "sun-cover.jpg",
+    "fallbackImage": "sun-cover.jpg",
+    "videoUrl": "sun.mp4",
+    "videoLabel": "Play film",
+    "year": "2026",
+    "tags": [
+      "Surrealism",
+      "AIGC"
+    ],
+    "processEn": "The visual language develops through a black-cloaked rider, a red sphere-headed gentleman, an eye in a palm and a sun with a missing bite. Generative images are brought together through shot development, visual revisions, sound and editing.",
+    "processZh": "以黑袍骑手、红色球头绅士、掌心眼睛与被咬去一角的太阳建立视觉语言，通过镜头发展、画面修订、声音与剪辑组织生成式影像。"
+  },
+  {
+    "id": "pools",
+    "group": "music-mv",
+    "titleEn": "POOLS",
+    "titleZh": "POOLS",
+    "typeEn": "AIGC MUSIC VIDEO",
+    "typeZh": "AIGC音乐MV",
+    "descEn": "An AIGC music video for “Pools” by Glass Animals. An immortal android travels from an emotionally sealed future into the past, where an encounter with a human girl awakens feelings she has never known. Metallic surfaces, translucent butterflies, open landscapes and water trace her choice between eternal existence and a finite life with genuine connection.",
+    "descZh": "一部以 Glass Animals 的《Pools》为音乐创作的 AIGC MV。一个来自封存情感的未来世界、拥有永恒生命的仿生人回到过去，与一位人类女孩的相遇唤醒了她从未体验过的情感。金属表面、透明蝴蝶、旷野与水的意象，勾勒出她在永恒存在和有限却真实的生命之间作出的选择。",
+    "meta": "4 MIN 08 SEC · MUSIC: GLASS ANIMALS · SCI-FI",
+    "image": "pools-cover.jpg",
+    "fallbackImage": "pools-cover.jpg",
+    "videoUrl": "pools.mp4",
+    "videoLabel": "Play music video",
+    "year": "2026",
+    "tags": [
+      "Music Video",
+      "Science Fiction",
+      "AIGC"
+    ],
+    "processEn": "Music: “Pools” by Glass Animals. The project links the song’s pulse and dreamlike atmosphere to an android’s emotional awakening. Generative visual development, cinematic shot design and rhythmic editing connect the futuristic and human worlds.",
+    "processZh": "音乐：《Pools》，Glass Animals。作品将歌曲的脉动节奏与梦幻氛围联系到仿生人的情感觉醒，通过生成式视觉发展、电影镜头设计与节奏剪辑，连接未来世界与人类世界。"
+  },
+  {
+    "id": "silent-predator",
+    "group": "photography",
+    "titleEn": "The Gentle Predator",
+    "titleZh": "沉默的掠食者",
+    "typeEn": "PHOTOGRAPHY FILM",
+    "typeZh": "摄影影像",
+    "descEn": "A photographic reinterpretation featuring Makima from Chainsaw Man, inspired by The Silence of the Lambs. Through staged portraiture, a moth motif, cinematic lighting and compositing, the series explores control, desire, and the tension between beauty and danger. This moving-image presentation brings together the photographic work and its visual references.",
+    "descZh": "以《链锯人》中的玛奇玛为人物、受《沉默的羔羊》启发的观念摄影。作品通过摆拍肖像、飞蛾意象、电影感光线与后期合成，探索控制、欲望以及美与危险之间的张力。影像展示将摄影作品与视觉参照组织在一起。",
+    "meta": "1 MINUTE · CONCEPTUAL PHOTOGRAPHY",
+    "image": "silent-predator-cover.jpg",
+    "fallbackImage": "silent-predator-cover.jpg",
+    "videoUrl": "silent-predator.mp4",
+    "videoLabel": "View photography film",
+    "year": "",
+    "tags": [
+      "Photography",
+      "Visual Reinterpretation"
+    ],
+    "processEn": "The one-minute film combines staged portraits, cinematic lighting and compositing.",
+    "processZh": "这部一分钟的摄影影像结合了摆拍肖像、电影感布光和后期合成。"
+  },
+  {
+    "id": "grove",
+    "group": "3d",
+    "titleEn": "Whispering Grove of Butterfly",
+    "titleZh": "蝶语林",
+    "typeEn": "3D ANIMATION",
+    "typeZh": "三维动画",
+    "descEn": "A butterfly draws a woman through a sunlit garden. This 90-second animation reimagines Thomas Edwin Mostyn’s painting The Old Gateway in Unreal Engine 5.",
+    "descZh": "一只蝴蝶引着女子穿过光影交错的花园。这部 90 秒的三维动画用虚幻引擎 5 重新诠释了托马斯·埃德温·莫斯廷的画作《The Old Gateway》。",
+    "meta": "90 SECONDS · UNREAL ENGINE 5 · 3D ANIMATION",
+    "year": "",
+    "tags": [
+      "3D Animation",
+      "Unreal Engine 5"
+    ],
+    "processEn": "Motion capture shaped the character’s expressions and gestures. The lighting and the placement of the garden path follow the composition of the painting.",
+    "processZh": "动作捕捉记录了人物的神态与动作，花园小径和光线的设计沿用了绘画的构图。",
+    "videoLabel": "Watch animation",
+    "image": "grove-cover.jpg",
+    "fallbackImage": "grove-cover.jpg",
+    "videoUrl": "grove.mp4"
   }
 ];
