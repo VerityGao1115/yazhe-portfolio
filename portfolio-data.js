@@ -325,5 +325,28 @@ const PROJECTS = [
     "image": "the-trophy-cover.jpg",
     "fallbackImage": "the-trophy-cover.jpg",
     "videoUrl": "the-trophy.mp4"
+  },
+  {
+    "id": "aigc-reel",
+    "group": "aigc-short",
+    "titleEn": "AIGC Showreel",
+    "titleZh": "AIGC 作品混剪",
+    "typeEn": "SHOWREEL",
+    "typeZh": "作品混剪",
+    "descEn": "Yazhe Gao’s 2026 showreel brings together scenes from The Trophy, Her Orbit and other AI-generated shorts.",
+    "descZh": "高雅哲 2026 年 AIGC 作品混剪，选取《战利品》《她的公转》等短片中的镜头。",
+    "meta": "55 SECONDS · 30 FPS · 1080P",
+    "year": "2026",
+    "tags": [
+      "AIGC",
+      "Animation",
+      "Editing"
+    ],
+    "processEn": "The edit moves from hand-drawn animation styles to 3D characters and photorealistic scenes. Close-ups of faces alternate with wider shots of the coast and open landscapes.",
+    "processZh": "剪辑从手绘风格的动画过渡到三维角色和写实影像，交替使用人物特写与海岸、旷野等环境远景。",
+    "videoLabel": "Watch showreel",
+    "image": "aigc-reel-cover.jpg",
+    "fallbackImage": "aigc-reel-cover.jpg",
+    "videoUrl": "aigc-reel.mp4"
   }
 ];
