@@ -279,5 +279,51 @@ const PROJECTS = [
     "image": "grove-cover.jpg",
     "fallbackImage": "grove-cover.jpg",
     "videoUrl": "grove.mp4"
+  },
+  {
+    "id": "her-orbit",
+    "group": "aigc-short",
+    "titleEn": "Her Orbit",
+    "titleZh": "她的公转",
+    "typeEn": "ANIMATED SHORT",
+    "typeZh": "动画短片",
+    "descEn": "A couple walks through a shopping street on a summer evening. She circles him as he walks straight ahead. At the end of the walk, he repeats her earlier gesture and tugs at her sleeve.",
+    "descZh": "夏日傍晚，一对恋人沿商店街步行。女主角绕着男友跑动，男友沿街直行。结尾由男友重复女主角拉袖口的动作。",
+    "meta": "40 SECONDS · 24 FPS · AIGC",
+    "year": "2026",
+    "tags": [
+      "2D Animation",
+      "AIGC",
+      "Kling 4.5"
+    ],
+    "processEn": "A low tracking shot follows their steps before the camera rises overhead to show both paths. The film was created with text-to-video generation.",
+    "processZh": "镜头先贴地跟拍两人的脚步，再升高俯拍两条运动路线。短片采用文生视频方式制作。",
+    "videoLabel": "Watch animation",
+    "image": "her-orbit-cover.jpg",
+    "fallbackImage": "her-orbit-cover.jpg",
+    "videoUrl": "her-orbit.mp4"
+  },
+  {
+    "id": "the-trophy",
+    "group": "aigc-short",
+    "titleEn": "The Trophy",
+    "titleZh": "战利品",
+    "typeEn": "ANIMATED SHORT",
+    "typeZh": "动画短片",
+    "descEn": "A bodyguard protects her employer during a fight at a hotel reception. She takes a red rose from her opponent and slips it into her employer’s breast pocket.",
+    "descZh": "酒店宴会厅内，女保镖在突发冲突中保护雇主。她从对手胸前取下红玫瑰，插进雇主的胸袋。",
+    "meta": "49 SECONDS · 30 FPS · AIGC",
+    "year": "2026",
+    "tags": [
+      "2D Animation",
+      "AIGC",
+      "Kling 4.5"
+    ],
+    "processEn": "Medium shots establish the positions of the two figures. Close-ups follow the rose from a dark lapel to a gloved hand and finally to an ivory jacket.",
+    "processZh": "双人中景交代人物站位，近景跟随红玫瑰从对手胸前移到女保镖手中，最后落在象牙白西装的胸袋里。",
+    "videoLabel": "Watch animation",
+    "image": "the-trophy-cover.jpg",
+    "fallbackImage": "the-trophy-cover.jpg",
+    "videoUrl": "the-trophy.mp4"
   }
 ];
