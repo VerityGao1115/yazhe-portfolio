@@ -88,16 +88,16 @@ const PROJECTS = [
     "typeEn": "EXPERIMENTAL FILM",
     "titleZh": "Silent Migration",
     "titleEn": "Silent Migration",
-    "descZh": "Silent Migration is a 60-second surrealist experimental film about marine animal welfare, captivity and exploitation. Reversing human and marine-animal roles, it uses eyes, hands, glass and pearls to reveal the emotional cost of wild capture, forced performance and separation. A fragmented narrative moves through freedom, identity shift, captivity and silence rather than presenting a literal sequence of events.",
-    "descEn": "Silent Migration is a 60-second surrealist experimental film about marine animal welfare, captivity and exploitation. Reversing human and marine-animal roles, it uses eyes, hands, glass and pearls to reveal the emotional cost of wild capture, forced performance and separation. A fragmented narrative moves through freedom, identity shift, captivity and silence rather than presenting a literal sequence of events.",
-    "meta": "60 SECONDS · HUMAN–ANIMAL ROLE REVERSAL · MARINE ANIMAL WELFARE",
+    "descZh": "Silent Migration is a 55-second surrealist experimental film about marine animal welfare, captivity and exploitation. Reversing human and marine-animal roles, it uses eyes, hands, glass and pearls to reveal the emotional cost of wild capture, forced performance and separation. A fragmented narrative moves through freedom, identity shift, captivity and silence rather than presenting a literal sequence of events.",
+    "descEn": "Silent Migration is a 55-second surrealist experimental film about marine animal welfare, captivity and exploitation. Reversing human and marine-animal roles, it uses eyes, hands, glass and pearls to reveal the emotional cost of wild capture, forced performance and separation. A fragmented narrative moves through freedom, identity shift, captivity and silence rather than presenting a literal sequence of events.",
+    "meta": "55 SECONDS · HUMAN–ANIMAL ROLE REVERSAL · MARINE ANIMAL WELFARE",
     "year": "2026",
     "processEn": "Visual development: An initial 2D concept was refined into a more realistic 3D visual language through lighting and detail. The black-and-white palette conveys tension and emotional repression; sculptural bodies, nets and cage-like structures turn beauty into a form of restraint.",
     "fallbackImage": "assets/migration.webp",
-    "videoUrl": "assets/videos/migration.mp4",
-    "originalVideoUrl": "assets/videos/migration-original.mp4",
-    "originalVideoCodec": "hvc1.1.2.L150.90",
-    "videoLabel": "Play excerpt",
+    "videoUrl": "assets/videos/migration.mp4?v=1218",
+    "originalVideoUrl": "assets/videos/migration-original.mp4?v=1218",
+    "originalVideoCodec": "hvc1.1.6.L150.90",
+    "videoLabel": "Play film",
     "tags": [
       "Experimental Film"
     ]
