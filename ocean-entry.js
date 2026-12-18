@@ -1,16 +1,33 @@
 import {createScene} from './ocean/scene.js';
 const target=document.getElementById('ocean-background');
+const tide=document.getElementById('ocean-tide');
+function restoreTide(){
+  target.classList.remove('has-water');
+  tide?.classList.remove('idle');
+}
+function showLiveWater(){
+  if(scene.disposed)return;
+  target.classList.add('has-water');
+  // Drop the moving layers once the dissolve has finished, including on reduced-motion devices.
+  const retire=()=>{ if(!scene.disposed && target.classList.contains('has-water'))tide?.classList.add('idle'); };
+  tide?.addEventListener('transitionend',e=>{if(e.propertyName==='opacity')retire();},{once:true});
+  setTimeout(retire,900);
+}
 const canvas=document.createElement('canvas');
 const status=document.getElementById('ocean-status');
 const controls=document.querySelector('.ocean-controls');
 let saved={};try{saved=JSON.parse(localStorage.getItem('yazhe:ocean:v1')||'{}');}catch{}
 const settings={...saved,silverCount:40,reefCount:10,clownCount:6,turtleCount:0,performanceMode:0,defaultCreaturesEnabled:1,eventsEnabled:1,introEnabled:1};
 const scene=createScene(target,canvas,settings,message=>{
+  restoreTide();
   status.hidden=false;status.textContent='The ocean needs WebGL. Your portfolio is still available.';console.error(message);
 },values=>{try{localStorage.setItem('yazhe:ocean:v1',JSON.stringify({...values,turtleCount:0}));}catch{}},{included:()=>['school','storm','meteor','duo'],started:()=>{}});
 scene.api?.setAnimalVisibility(1);
 scene.api?.setDiveDepth((window.portfolioBottomShade??0)*.9);
-scene.ready.then(()=>{status.hidden=true;controls.querySelectorAll('button').forEach(b=>b.disabled=false);}).catch(()=>{});
+scene.ready.then(()=>{
+  // This signal comes after renderer.render and the surface/meteor passes.
+  requestAnimationFrame(showLiveWater);
+  status.hidden=true;controls.querySelectorAll('button').forEach(b=>b.disabled=false);}).catch(()=>{});
 controls.querySelectorAll('button').forEach(b=>b.disabled=true);
 // Forward only the exposed water area; cards, text panels and controls own their input.
 const excluded='a,button,input,textarea,select,video,.modal,.identity-badge,.badge-rig,.ability,.project,.hero-copy,.eyebrow,.hero h2,.section-head,.statement,.contact-box,.filterbar';
@@ -52,7 +69,7 @@ window.addEventListener('ocean-depth',event=>{
   scene.api?.setDiveDepth((event.detail.shade??0)*.9);
 });
 window.addEventListener('portfolio-coins-visible',event=>{scene.api?.setParameter('performanceMode',event.detail.visible?1:0,false);});
-window.addEventListener('pagehide',()=>scene.dispose(),{once:true});
+window.addEventListener('pagehide',event=>{if(!event.persisted)scene.dispose();});
 // Read-only preview diagnostics for frame, creature and quality verification.
 window.portfolioOcean={snapshot:()=>scene.snapshot()};
 
